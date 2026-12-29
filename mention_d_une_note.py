@@ -1,14 +1,16 @@
-note = float(input("Note sur 20 : "))
+volume = float(input("Volume en m³ : "))
 
-if note < 0 or note > 20:
-    print("Note invalide")
-elif note >= 16:
-    print("Très bien")
-elif note >= 14:
-    print("Bien")
-elif note >= 12:
-    print("Assez bien")
-elif note >= 10:
-    print("Passable")
+if volume < 0:
+    print("Volume invalide")
+
+elif volume <= 6:
+    prix = volume * 2
+
+elif volume <= 20:
+    prix = 6 * 2 + (volume - 6) * 5
+
 else:
-    print("Non admis")
+    prix = 6 * 2 + 14 * 5 + (volume - 20) * 8
+
+if volume >= 0:
+    print(f"À payer : {prix:.2f} DH"
